@@ -1,16 +1,65 @@
-# task
+## 1. App Overview
+This is an offline-first task management app built using Flutter.
+The app allows users to create, update, and sync tasks while working offline.
 
-A new Flutter project.
+## 2. Screens Implemented
+- Task List Screen – shows all saved tasks
+- Add/Edit Task Screen – create or update tasks
+- Sync Screen – manually sync offline data
 
-## Getting Started
+## 3. Data Model
+The app uses a Task model to store task-related information.
 
-This project is a starting point for a Flutter application.
+TaskModel {
+id
+title
+description
+isCompleted
+isSynced
+lastUpdatedAt
+lastSyncedAt
+}
 
-A few resources to get you started if this is your first Flutter project:
+Sync Rules Implemented
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+First time task → Unsynced
+After clicking Sync → Synced
+After user edits synced task → Dirty
+After syncing again → Synced
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 4. Architecture
+The project follows a clean architecture approach where UI, logic, and data layers are separated.
+
+lib/
+├─ modules/task/view/controllers/bindings
+├─ service/
+├─ routes/
+
+## 5. State Management
+GetX is used for state management.
+It provides reactive UI updates and better separation of business logic.
+
+## 6. Local Storage
+Shared Preferences  is used for local storage to support offline functionality.
+Tasks are saved locally and updated instantly without internet.
+
+## 7. Sync Logic
+- User presses the Sync button
+- Unsynced data convert in sync data
+- On success, sync timestamps are updated
+
+## 8. Error Handling
+- Shows empty state when no tasks exist
+- Displays error message if sync fails
+
+## 9. Known Limitations
+- No background sync
+- No authentication
+- Basic UI design
+
+## 10. How to Run
+1. Clone the repository (https://github.com/shivsanghvi009/task-manitechnest.git)
+2. Run `flutter pub get`
+3. Connect a device or emulator
+4. Run `flutter run`
+

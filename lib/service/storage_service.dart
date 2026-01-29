@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../task/model/task_model.dart';
+import '../modules/task/model/task_model.dart';
 
 class StorageService {
   static const String _taskKey = 'tasks';

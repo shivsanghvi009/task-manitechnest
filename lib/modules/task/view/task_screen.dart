@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../routes/app_routes.dart';
+import '../../../routes/app_routes.dart';
 import '../controllers/task_controller.dart';
 
 class TaskScreen extends GetView<TaskController> {

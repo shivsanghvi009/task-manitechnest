@@ -1,8 +1,8 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../service/storage_service.dart';
+import '../../../service/storage_service.dart';
 import '../model/task_model.dart';
 
 class TaskController extends GetxController {
@@ -46,7 +46,7 @@ class TaskController extends GetxController {
     tasks[index] = tasks[index].copyWith(
       title: title,
       description: description,
-      isSynced: false, // 👈 DIRTY
+      isSynced: false,
       lastUpdated: DateTime.now(),
     );
 
@@ -60,7 +60,7 @@ class TaskController extends GetxController {
 
     tasks[index] = tasks[index].copyWith(
       isCompleted: !tasks[index].isCompleted,
-      isSynced: false, // 👈 DIRTY
+      isSynced: false,
       lastUpdated: DateTime.now(),
     );
 
@@ -69,15 +69,24 @@ class TaskController extends GetxController {
   }
 
   Future<void> syncTasks() async {
-    isLoading.value = true;
-    await Future.delayed(const Duration(seconds: 3));
+    if (tasks.isNotEmpty) {
+      isLoading.value = true;
+      await Future.delayed(const Duration(seconds: 3));
 
-    for (int i = 0; i < tasks.length; i++) {
-      tasks[i] = tasks[i].copyWith(isSynced: true, lastSyncedAt: DateTime.now());
+      for (int i = 0; i < tasks.length; i++) {
+        tasks[i] = tasks[i].copyWith(isSynced: true, lastSyncedAt: DateTime.now());
+      }
+
+      tasks.refresh();
+      _storageService.saveTasks(tasks);
+      isLoading.value = false;
+    } else {
+      Get.snackbar(
+        "Error",
+        "No any task found for sync",
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
     }
-
-    tasks.refresh();
-    _storageService.saveTasks(tasks);
-    isLoading.value = false;
   }
 }

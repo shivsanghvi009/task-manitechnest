@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:task/task/view/add_edit_task_screen.dart';
-import 'package:task/task/view/task_screen.dart';
 
-import '../task/bindings/task_binding.dart';
+import '../modules/task/bindings/task_binding.dart';
+import '../modules/task/view/add_edit_task_screen.dart';
+import '../modules/task/view/task_screen.dart';
 import 'app_routes.dart';
 
 class AppPages {
