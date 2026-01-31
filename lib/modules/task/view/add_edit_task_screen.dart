@@ -2,25 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/task_controller.dart';
-import '../model/task_model.dart';
 
-class AddEditTaskScreen extends StatelessWidget {
-  final TaskModel? task = Get.arguments;
-
-  final titleController = TextEditingController();
-  final descriptionController = TextEditingController();
-
+class AddEditTaskScreen extends GetView<TaskController> {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<TaskController>();
 
-    if (task != null) {
-      titleController.text = task!.title;
-      descriptionController.text = task!.description ?? '';
+    if (controller.task != null) {
+      controller.titleController.text = controller.task?.title ?? '';
+      controller.descriptionController.text = controller.task?.description ?? '';
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(task == null ? 'Add Task' : 'Edit Task')),
+      appBar: AppBar(title: Text(controller.task == null ? 'Add Task' : 'Edit Task')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Form(
@@ -28,7 +22,7 @@ class AddEditTaskScreen extends StatelessWidget {
           child: Column(
             children: [
               TextFormField(
-                controller: titleController,
+                controller: controller.titleController,
                 decoration: const InputDecoration(labelText: 'Title'),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -38,12 +32,9 @@ class AddEditTaskScreen extends StatelessWidget {
                 },
               ),
               TextFormField(
-                controller: descriptionController,
+                controller: controller.descriptionController,
                 decoration: const InputDecoration(labelText: 'Description'),
                 validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return "Description is Required";
-                  }
                   return null;
                 },
               ),
@@ -51,13 +42,16 @@ class AddEditTaskScreen extends StatelessWidget {
               ElevatedButton(
                 onPressed: () {
                   if (controller.formKey.currentState?.validate() ?? false) {
-                    if (task == null) {
-                      controller.addTask(titleController.text, descriptionController.text);
+                    if (controller.task == null) {
+                      controller.addTask(
+                        controller.titleController.text,
+                        controller.descriptionController.text,
+                      );
                     } else {
                       controller.editTask(
-                        id: task!.id,
-                        title: titleController.text,
-                        description: descriptionController.text,
+                        id: controller.task!.id,
+                        title: controller.titleController.text,
+                        description: controller.descriptionController.text,
                       );
                     }
                     Get.back();

@@ -38,6 +38,7 @@ lib/
 ## 5. State Management
 GetX is used for state management.
 It provides reactive UI updates and better separation of business logic.
+GetX State Management is used in this project to handle application state in a simple, efficient, and scalable way. It provides a reactive programming approach that allows the UI to automatically update whenever the underlying data changes, without the need for complex boilerplate code. Using GetX controllers, business logic is separated from the UI, making the codebase clean, maintainable, and easy to test. GetX also simplifies dependency injection and navigation, improving performance and reducing unnecessary rebuilds. Overall, GetX helps in building a fast, responsive, and well-structured Flutter application.
 
 ## 6. Local Storage
 Shared Preferences  is used for local storage to support offline functionality.
